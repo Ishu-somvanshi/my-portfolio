@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of Ishu Somvanshi, Electrical and Computer Engineering student.">
+  <title>Ishu Somvanshi | Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121a2e;
+      --surface-light: #19243b;
+      --text: #eef3ff;
+      --muted: #aab6ce;
+      --accent: #71e0c0;
+      --accent-2: #8ca7ff;
+      --line: rgba(255,255,255,.10);
+      --max-width: 1080px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body {
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min( calc(100% - 40px), var(--max-width)); margin: auto; }
+
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(11,16,32,.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav {
+      min-height: 72px; display: flex; align-items: center;
+      justify-content: space-between; gap: 24px;
+    }
+    .logo { font-size: 1.1rem; font-weight: 800; letter-spacing: .3px; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 24px; list-style: none; }
+    .nav-links a { color: var(--muted); font-size: .92rem; transition: color .2s; }
+    .nav-links a:hover { color: var(--accent); }
+
+    .hero { padding: 104px 0 92px; }
+    .hero-grid { display: grid; grid-template-columns: 1.5fr .8fr; gap: 60px; align-items: center; }
+    .eyebrow {
+      display: inline-block; color: var(--accent); font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase; font-size: .76rem;
+      margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(2.6rem, 7vw, 5rem); line-height: 1.06; letter-spacing: -2.5px; }
+    h1 span { color: var(--accent); }
+    .hero p { max-width: 620px; color: var(--muted); margin: 24px 0 30px; font-size: 1.08rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 21px; border-radius: 9px; font-weight: 700;
+      border: 1px solid var(--accent); transition: transform .2s, background .2s;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn.primary { background: var(--accent); color: #08131a; }
+    .btn.secondary { color: var(--text); border-color: var(--line); }
+    .profile-card {
+      background: linear-gradient(145deg, var(--surface-light), var(--surface));
+      border: 1px solid var(--line); border-radius: 24px; padding: 30px;
+      box-shadow: 0 24px 70px rgba(0,0,0,.25);
+    }
+    .avatar {
+      width: 100px; height: 100px; border-radius: 24px;
+      display: grid; place-items: center; margin-bottom: 22px;
+      color: #08131a; font-size: 2.4rem; font-weight: 900;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+    .profile-card h2 { font-size: 1.25rem; margin-bottom: 4px; }
+    .profile-card p { color: var(--muted); margin: 0; font-size: .95rem; }
+    .profile-meta { display: grid; gap: 12px; margin-top: 24px; }
+    .meta-row { display: flex; justify-content: space-between; gap: 12px; font-size: .88rem; }
+    .meta-row span:first-child { color: var(--muted); }
+
+    section { padding: 78px 0; }
+    .section-heading { margin-bottom: 34px; }
+    .section-heading .eyebrow { margin-bottom: 8px; }
+    .section-heading h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -.8px; }
+    .section-heading p { color: var(--muted); max-width: 650px; margin-top: 9px; }
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 28px; }
+    .panel, .project-card, .skill-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 16px; padding: 26px;
+    }
+    .panel p { color: var(--muted); }
+    .highlight-list { display: grid; gap: 14px; }
+    .highlight {
+      padding: 15px 17px; border-radius: 12px;
+      background: var(--surface-light); border: 1px solid var(--line);
+    }
+    .highlight strong { display: block; color: var(--accent); font-size: 1.15rem; }
+    .highlight span { color: var(--muted); font-size: .88rem; }
+
+    .education-item { display: flex; gap: 18px; }
+    .timeline-dot {
+      flex: 0 0 13px; width: 13px; height: 13px; margin-top: 8px;
+      border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(113,224,192,.12);
+    }
+    .education-item h3 { font-size: 1.12rem; }
+    .education-item p { color: var(--muted); }
+    .education-item .date { color: var(--accent); font-size: .88rem; margin-top: 5px; }
+
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .skill-card h3 { margin-bottom: 13px; font-size: 1.05rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 9px; }
+    .tag {
+      padding: 6px 11px; border-radius: 7px; font-size: .84rem;
+      color: #dce6ff; background: var(--surface-light);
+      border: 1px solid var(--line);
+    }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .project-card { display: flex; flex-direction: column; }
+    .project-number { color: var(--accent); font-size: .8rem; font-weight: 800; letter-spacing: 1.5px; }
+    .project-card h3 { font-size: 1.25rem; margin: 9px 0; }
+    .project-card p { color: var(--muted); margin-bottom: 18px; }
+    .project-card .tags { margin-top: auto; }
+
+    .contact-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 30px;
+      padding: 36px; border-radius: 20px;
+      background: linear-gradient(120deg, rgba(113,224,192,.13), rgba(140,167,255,.12));
+      border: 1px solid var(--line);
+    }
+    .contact-box p { color: var(--muted); margin-top: 8px; }
+    .contact-email { color: var(--accent); font-weight: 700; overflow-wrap: anywhere; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); font-size: .88rem; text-align: center; }
+
+    @media (max-width: 760px) {
+      .hero { padding: 72px 0 58px; }
+      .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 28px; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-box { align-items: flex-start; flex-direction: column; }
+      nav { align-items: flex-start; flex-direction: column; padding: 16px 0; gap: 12px; }
+      .nav-links { gap: 12px 18px; }
+    }
+    @media (max-width: 520px) {
+      .container { width: min(calc(100% - 28px), var(--max-width)); }
+      .skills-grid, .projects-grid { grid-template-columns: 1fr; }
+      section { padding: 58px 0; }
+      .profile-card, .panel, .project-card, .skill-card { padding: 21px; }
+      h1 { letter-spacing: -1.5px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container" aria-label="Main navigation">
+      <a class="logo" href="#home">ISHU<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Engineering Student · Aspiring Developer</span>
+          <h1>Hi, I'm <span>Ishu Somvanshi.</span></h1>
+          <p>
+            I'm an Electrical and Computer Engineering student interested in
+            software development, problem-solving, and building practical
+            technology projects. I'm currently strengthening my programming
+            and web development foundations.
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="#projects">Explore my work</a>
+            <a class="btn secondary" href="#contact">Get in touch</a>
+          </div>
+        </div>
+        <aside class="profile-card">
+          <div class="avatar" aria-hidden="true">IS</div>
+          <h2>Ishu Somvanshi</h2>
+          <p>Electrical &amp; Computer Engineering</p>
+          <div class="profile-meta">
+            <div class="meta-row"><span>College</span><strong>MITS-DU, Gwalior</strong></div>
+            <div class="meta-row"><span>Year</span><strong>2nd Year</strong></div>
+            <div class="meta-row"><span>Focus</span><strong>Development &amp; DSA</strong></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">A little about me</span>
+          <h2>About Me</h2>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <p>
+              I am pursuing a B.Tech in Electrical and Computer Engineering at
+              Madhav Institute of Technology &amp; Science (MITS-DU), Gwalior.
+              I enjoy understanding how technology works and applying that
+              knowledge through hands-on projects. My current learning focus
+              includes C++, data structures and algorithms, and frontend web
+              development. I aim to grow into a developer who can turn ideas
+              into useful, reliable products.
+            </p>
+          </div>
+          <div class="highlight-list">
+            <div class="highlight"><strong>3</strong><span>Hands-on academic projects</span></div>
+            <div class="highlight"><strong>C++</strong><span>Programming foundation in progress</span></div>
+            <div class="highlight"><strong>Web + Hardware</strong><span>Areas I enjoy exploring</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">My academic background</span>
+          <h2>Education</h2>
+        </div>
+        <div class="panel education-item">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div>
+            <h3>Bachelor of Technology — Electrical and Computer Engineering</h3>
+            <p>Madhav Institute of Technology &amp; Science (MITS-DU), Gwalior</p>
+            <p class="date">2025 – Present · 2nd Year</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">What I'm learning and using</span>
+          <h2>Technical Skills</h2>
+          <p>These are the tools and technologies I've worked with or am currently learning. Update this list as your proficiency grows.</p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>Programming</h3>
+            <div class="tags"><span class="tag">C++</span><span class="tag">OOP Basics</span><span class="tag">Problem Solving</span></div>
+          </div>
+          <div class="skill-card">
+            <h3>Web Development</h3>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Frontend — Learning</span></div>
+          </div>
+          <div class="skill-card">
+            <h3>Hardware &amp; Tools</h3>
+            <div class="tags"><span class="tag">Arduino</span><span class="tag">ESP32</span><span class="tag">Blynk</span><span class="tag">VS Code</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Things I've built</span>
+          <h2>Projects</h2>
+          <p>A selection of academic and hands-on engineering projects.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card">
+            <span class="project-number">PROJECT 01</span>
+            <h3>Machine Health Monitoring System</h3>
+            <p>A low-cost prototype that monitors motor vibration, temperature, and current to identify abnormal operating conditions and trigger alerts.</p>
+            <div class="tags"><span class="tag">Arduino Uno</span><span class="tag">MPU6050</span><span class="tag">LM35</span><span class="tag">ACS712</span></div>
+          </article>
+          <article class="project-card">
+            <span class="project-number">PROJECT 02</span>
+            <h3>Smart Classroom</h3>
+            <p>An automated classroom prototype using people-count detection to control classroom lighting and a fan.</p>
+            <div class="tags"><span class="tag">ESP32</span><span class="tag">Sensors</span><span class="tag">Blynk</span></div>
+          </article>
+          <article class="project-card">
+            <span class="project-number">PROJECT 03</span>
+            <h3>AquaSense — Touchless Water Tap</h3>
+            <p>A touch-free water tap prototype that uses proximity detection to operate a servo-controlled water mechanism.</p>
+            <div class="tags"><span class="tag">Arduino</span><span class="tag">IR Sensor</span><span class="tag">Servo Motor</span></div>
+          </article>
+          <article class="project-card">
+            <span class="project-number">PROJECT 04</span>
+            <h3>Personal Portfolio Website</h3>
+            <p>A responsive single-page portfolio built with HTML and CSS to present my background, skills, and projects.</p>
+            <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Responsive Design</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="achievements">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Milestones</span>
+          <h2>Achievements</h2>
+        </div>
+        <div class="panel">
+          <p>
+            Add verified achievements here — for example, hackathon participation,
+            certifications, competition results, leadership roles, or notable
+            academic accomplishments. Avoid listing anything you cannot substantiate.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <span class="eyebrow">Let's connect</span>
+            <h2>Have a project or opportunity in mind?</h2>
+            <p>Feel free to reach out for collaboration, internships, or a conversation about technology.</p>
+          </div>
+          <!-- Replace the placeholder email address below with your real email. -->
+          <a class="btn primary" href="mailto:your.email@example.com">Email me</a>
+        </div>
+        <p style="margin-top:18px;color:var(--muted);font-size:.92rem;">
+          Email: <a class="contact-email" href="mailto:your.email@example.com">your.email@example.com</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 Ishu Somvanshi · Built with HTML &amp; CSS</div>
+  </footer>
+</body>
+</html>
